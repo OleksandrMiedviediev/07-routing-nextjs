@@ -2,16 +2,15 @@
 
 import { ErrorMessage, Field, Form, Formik } from "formik";
 import * as Yup from "yup";
-import type { NewNote, NoteTag } from "@/types/note";
+import { NOTE_TAGS, type NewNote, type NoteTag } from "@/types/note";
 import css from "./NoteForm.module.css";
 
 export interface NoteFormProps {
   onSubmit: (values: NewNote) => void;
   onCancel: () => void;
   isSubmitting?: boolean;
+  initialTag?: NoteTag;
 }
-
-const tags: NoteTag[] = ["Todo", "Work", "Personal", "Meeting", "Shopping"];
 
 const validationSchema = Yup.object({
   title: Yup.string()
@@ -20,7 +19,7 @@ const validationSchema = Yup.object({
     .max(50, "Title must be at most 50 characters"),
   content: Yup.string().max(500, "Content must be at most 500 characters"),
   tag: Yup.string()
-    .oneOf(tags, "Choose a valid tag")
+    .oneOf(NOTE_TAGS, "Choose a valid tag")
     .required("Tag is required"),
 });
 
@@ -28,11 +27,12 @@ export default function NoteForm({
   onSubmit,
   onCancel,
   isSubmitting = false,
+  initialTag,
 }: NoteFormProps) {
   const initialValues: NewNote = {
     title: "",
     content: "",
-    tag: "Todo",
+    tag: initialTag ?? "Todo",
   };
 
   return (
@@ -70,7 +70,7 @@ export default function NoteForm({
         <div className={css.formGroup}>
           <label htmlFor="tag">Tag</label>
           <Field as="select" id="tag" name="tag" className={css.select}>
-            {tags.map((tag) => (
+            {NOTE_TAGS.map((tag) => (
               <option value={tag} key={tag}>
                 {tag}
               </option>

@@ -9,12 +9,12 @@ import NoteList from "@/components/NoteList/NoteList";
 import Pagination from "@/components/Pagination/Pagination";
 import SearchBox from "@/components/SearchBox/SearchBox";
 import { createNote, deleteNote, fetchNotes } from "@/lib/api";
-import type { NewNote } from "@/types/note";
+import type { NewNote, NoteTag } from "@/types/note";
 import css from "./NotesPage.module.css";
 
 const PER_PAGE = 12;
 
-export default function NotesClient() {
+export default function NotesClient({ tag }: { tag?: NoteTag } = {}) {
   const [page, setPage] = useState(1);
   const [searchInput, setSearchInput] = useState("");
   const [search, setSearch] = useState("");
@@ -22,12 +22,13 @@ export default function NotesClient() {
   const queryClient = useQueryClient();
 
   const notesQuery = useQuery({
-    queryKey: ["notes", page, search],
+    queryKey: ["notes", page, search, tag ?? "all"],
     queryFn: () =>
       fetchNotes({
         page,
         perPage: PER_PAGE,
         search: search || undefined,
+        ...(tag ? { tag } : {}),
       }),
   });
 
@@ -94,6 +95,7 @@ export default function NotesClient() {
             onSubmit={(values) => createMutation.mutate(values)}
             onCancel={() => setIsModalOpen(false)}
             isSubmitting={createMutation.isPending}
+            initialTag={tag}
           />
         </Modal>
       )}

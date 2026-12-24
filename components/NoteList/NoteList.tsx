@@ -6,7 +6,7 @@ import css from "./NoteList.module.css";
 
 export interface NoteListProps {
   notes: Note[];
-  onDelete: (id: string) => void;
+  onDelete?: (id: string) => void;
   isDeleting?: boolean;
 }
 
@@ -30,14 +30,16 @@ export default function NoteList({
             <Link href={`/notes/${note.id}`} className={css.detailsLink}>
               View details
             </Link>
-            <button
-              className={css.button}
-              type="button"
-              disabled={isDeleting}
-              onClick={() => onDelete(note.id)}
-            >
-              Delete
-            </button>
+            {onDelete && (
+              <button
+                className={css.button}
+                type="button"
+                disabled={isDeleting}
+                onClick={() => onDelete(note.id)}
+              >
+                Delete
+              </button>
+            )}
           </div>
         </li>
       ))}

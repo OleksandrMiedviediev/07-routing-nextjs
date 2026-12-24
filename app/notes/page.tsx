@@ -1,5 +1,7 @@
 import { dehydrate, HydrationBoundary, QueryClient } from "@tanstack/react-query";
 import { Suspense } from "react";
+import SidebarNotes from "./filter/@sidebar/SidebarNotes";
+import layoutCss from "./LayoutNotes.module.css";
 import { fetchNotes } from "@/lib/api";
 import NotesClient from "./Notes.client";
 
@@ -15,7 +17,7 @@ export default function NotesPage() {
 
 async function NotesPageContent() {
   const queryClient = new QueryClient();
-  const queryKey = ["notes", 1, ""] as const;
+  const queryKey = ["notes", 1, "", "all"] as const;
 
   await queryClient.prefetchQuery({
     queryKey,
@@ -29,7 +31,14 @@ async function NotesPageContent() {
 
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>
-      <NotesClient />
+      <div className={layoutCss.container}>
+        <aside className={layoutCss.sidebar}>
+          <SidebarNotes />
+        </aside>
+        <section className={layoutCss.notesWrapper}>
+          <NotesClient />
+        </section>
+      </div>
     </HydrationBoundary>
   );
 }

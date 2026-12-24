@@ -1,10 +1,11 @@
 import axios, { type AxiosResponse } from "axios";
-import type { NewNote, Note } from "@/types/note";
+import type { NewNote, Note, NoteTag } from "@/types/note";
 
 export interface FetchNotesParams {
   page: number;
   perPage: number;
   search?: string;
+  tag?: NoteTag;
 }
 
 export interface FetchNotesResponse {
