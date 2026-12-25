@@ -1,0 +1,8 @@
+"use client";
+
+import NotesClient from "@/app/notes/Notes.client";
+import type { NoteTag } from "@/types/note";
+
+export default function FilteredNotesClient({ tag }: { tag?: NoteTag }) {
+  return <NotesClient key={tag ?? "all"} tag={tag} />;
+}

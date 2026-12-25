@@ -1,5 +1,5 @@
-import NotePreview from "@/components/NotePreview/NotePreview";
+import NotePreviewClient from "./NotePreview.client";
 
 export default function NotePreviewPage() {
-  return <NotePreview />;
+  return <NotePreviewClient />;
 }
