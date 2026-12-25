@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, type MouseEvent, type ReactNode } from "react";
-import { createPortal } from "react-dom";
 import css from "./Modal.module.css";
 
 export interface ModalProps {
@@ -32,7 +31,7 @@ export default function Modal({ children, onClose }: ModalProps) {
     }
   };
 
-  return createPortal(
+  return (
     <div
       className={css.backdrop}
       role="dialog"
@@ -40,7 +39,6 @@ export default function Modal({ children, onClose }: ModalProps) {
       onClick={handleBackdropClick}
     >
       <div className={css.modal}>{children}</div>
-    </div>,
-    document.body,
+    </div>
   );
 }

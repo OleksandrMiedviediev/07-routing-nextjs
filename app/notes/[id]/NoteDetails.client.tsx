@@ -1,17 +1,17 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { useParams } from "next/navigation";
 import { fetchNoteById } from "@/lib/api";
 import previewCss from "@/components/NotePreview/NotePreview.module.css";
 import css from "./NoteDetails.module.css";
 
 export default function NoteDetailsClient({
+  id,
   isPreview = false,
 }: {
+  id: string;
   isPreview?: boolean;
 }) {
-  const { id } = useParams<{ id: string }>();
   const noteQuery = useQuery({
     queryKey: ["note", id],
     queryFn: () => fetchNoteById(id),

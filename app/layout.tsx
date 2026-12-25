@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Suspense } from "react";
 import Footer from "@/components/Footer/Footer";
@@ -21,7 +22,13 @@ export const metadata: Metadata = {
   description: "A simple and efficient application for managing personal notes.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({
+  children,
+  modal,
+}: {
+  children: ReactNode;
+  modal: ReactNode;
+}) {
   return (
     <html
       lang="en"
@@ -31,6 +38,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <TanStackProvider>
           <Header />
           {children}
+          {modal}
           <Suspense fallback={null}>
             <Footer />
           </Suspense>
