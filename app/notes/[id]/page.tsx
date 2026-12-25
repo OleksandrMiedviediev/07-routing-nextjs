@@ -1,4 +1,6 @@
 import { dehydrate, HydrationBoundary, QueryClient } from "@tanstack/react-query";
+import { isAxiosError } from "axios";
+import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { fetchNoteById } from "@/lib/api";
 import NoteDetailsClient from "./NoteDetails.client";
@@ -31,6 +33,13 @@ async function NoteDetailsContent({
 
   const queryState = queryClient.getQueryState(queryKey);
   if (queryState?.status === "error") {
+    if (
+      isAxiosError(queryState.error) &&
+      queryState.error.response?.status === 404
+    ) {
+      notFound();
+    }
+
     throw queryState.error;
   }
 
