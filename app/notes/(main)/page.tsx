@@ -1,9 +1,9 @@
 import { dehydrate, HydrationBoundary, QueryClient } from "@tanstack/react-query";
 import { Suspense } from "react";
-import SidebarNotes from "./filter/@sidebar/SidebarNotes";
-import layoutCss from "./LayoutNotes.module.css";
+import SidebarNotes from "../filter/@sidebar/SidebarNotes";
+import layoutCss from "../LayoutNotes.module.css";
 import { fetchNotes } from "@/lib/api";
-import NotesClient from "./Notes.client";
+import NotesClient from "@/components/Notes/NotesClient";
 
 const PER_PAGE = 12;
 

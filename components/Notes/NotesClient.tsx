@@ -10,7 +10,7 @@ import Pagination from "@/components/Pagination/Pagination";
 import SearchBox from "@/components/SearchBox/SearchBox";
 import { createNote, deleteNote, fetchNotes } from "@/lib/api";
 import type { NewNote, NoteTag } from "@/types/note";
-import css from "./NotesPage.module.css";
+import css from "./NotesClient.module.css";
 
 const PER_PAGE = 12;
 
